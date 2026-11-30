@@ -13,9 +13,13 @@
 {
 	strEmail = GetStringValue(strEmail);
 	
-	var strRegEx = '^[_a-z0-9-]+(\\.[_a-z0-9-]+)*@[a-z0-9-]+(\\.[a-z0-9-]+)*(\\.[a-z]{2,15})$';
+	// RFC 5321 local part: a dot-string or a quoted-string.
+	var dotString = /[a-z0-9!#$%&'*+/=?^_\x60{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_\x60{|}~-]+)*/;
+	var quotedString = /"(?:[\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\x20-\x7e])*"/;
+	var strRegEx = '^(?:' + dotString.source + '|' + quotedString.source
+		+ ')@[a-z0-9-]+(\\.[a-z0-9-]+)*(\\.[a-z]{2,15})$';
 
-	nLength	= strEmail.length;
+	var nLength = strEmail.length;
 	if (nLength < 6)
 	{
 			return false;
