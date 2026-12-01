@@ -815,20 +815,20 @@ DocumentationAPI.prototype =
 					}
 				}
 
+				var strName = GetStringValue(grDep.getValue('name'));
 				var strDetails = '';
 				strDetails += 'Compatible Versions: '+grDep.versions + '<br/>';
 				if (strPackageClass == 'sys_plugins')
 				{
-					strDetails += 'Plugin';
+					strName += ' (Plugin)';
 					if (strSource != '')
 					{
-						strDetails += ' ('+strSource+')';
+						strDetails += 'Plugin ID: '+strSource+'<br/>';
 					}
-					strDetails += '<br/>';
 				}
 				else if (strPackageClass == 'sys_store_app')
 				{
-					strDetails += 'Store App<br/>';
+					strName += ' (Store App)';
 				}
 				else
 				{
@@ -858,7 +858,7 @@ DocumentationAPI.prototype =
 				}
 
 				strHtml += this.RenderListItem(
-					grDep.getValue('name'),
+					strName,
 					strLink,
 					strDetails);
 			}
