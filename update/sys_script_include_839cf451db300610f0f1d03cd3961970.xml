@@ -33,27 +33,25 @@ If bAsync is true, the function will return the progress id of the triggered bac
 	stb.setBranchName(strBranch);
 	stb.setPreserveOutgoingChanges(true);
 	var strProgressSysId = stb.start();
+	if (IsValidSysId(strProgressSysId) == false)
+	{
+		return false;
+	}
 
 	if (bAsync == true)
 	{
 		return strProgressSysId;
 	}
 
-	WaitForWorker(strProgressSysId,2);
-
-	var grProgress = GetRecord('sys_progress_worker',strProgressSysId);
-	if (grProgress != false)
+	var bSuccess = WaitForWorker(strProgressSysId,2);
+	if (bSuccess == true)
 	{
-		var strStateCode = GetStringValue(grProgress.state_code);  
-		if (strStateCode != 'success')
-		{
-			SourceControlCoolDown();
-			return false;
-		}
+		var grProgress = GetRecord('sys_progress_worker',strProgressSysId);
+		bSuccess = grProgress != false && GetStringValue(grProgress.state_code) == 'success';
 	}
 
 	SourceControlCoolDown();
-	return true;
+	return bSuccess;
 }]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>admin</sys_created_by>
