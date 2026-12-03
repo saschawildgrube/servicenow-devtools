@@ -43,11 +43,14 @@ If bAsync is true, the function will return the progress id of the triggered bac
 		return strProgressSysId;
 	}
 
-	var bSuccess = WaitForWorker(strProgressSysId,2);
-	if (bSuccess == true)
+	var bSuccess = false;
+	if (WaitForWorker(strProgressSysId,2) == true)
 	{
 		var grProgress = GetRecord('sys_progress_worker',strProgressSysId);
-		bSuccess = IsValidRecord(grProgress) == true && GetStringValue(grProgress.state_code) == 'success';
+		if (IsValidRecord(grProgress) == true)
+		{
+			bSuccess = GetStringValue(grProgress.state_code) == 'success';
+		}
 	}
 
 	SourceControlCoolDown();
