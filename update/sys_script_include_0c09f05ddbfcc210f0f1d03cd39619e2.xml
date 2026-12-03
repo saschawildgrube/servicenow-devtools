@@ -45,7 +45,7 @@ If bAsync is true, the function will return the progress id of the triggered bac
 	if (bSuccess == true)
 	{
 		var grProgress = GetRecord('sys_progress_worker',strProgressSysId);
-		bSuccess = grProgress != false && GetStringValue(grProgress.state_code) == 'success';
+		bSuccess = IsValidRecord(grProgress) == true && GetStringValue(grProgress.state_code) == 'success';
 	}
 
 	SourceControlCoolDown();
