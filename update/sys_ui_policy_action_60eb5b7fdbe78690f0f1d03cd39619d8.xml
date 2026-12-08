@@ -24,5 +24,4 @@
         <value_action/>
         <visible>true</visible>
     </sys_ui_policy_action>
-    <sys_translated_text action="delete_multiple" query="documentkey=60eb5b7fdbe78690f0f1d03cd39619d8"/>
 </record_update>

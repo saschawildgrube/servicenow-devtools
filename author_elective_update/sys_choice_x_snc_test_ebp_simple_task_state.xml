@@ -136,6 +136,7 @@
         <file_path/>
         <instance_id>0e482098fb4443541feef633beefdc84</instance_id>
         <instance_name>wildaustralia</instance_name>
+        <merge_base/>
         <name>sys_choice_x_snc_test_ebp_simple_task_state</name>
         <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update>
     <sys_choice action="INSERT_OR_UPDATE" field="state" table="x_snc_test_ebp_simple_task" version="3">
@@ -275,7 +276,7 @@
         <reverted_from/>
         <source>03611d2883505f101ceeb410feaad340</source>
         <source_table>sys_upgrade_history</source_table>
-        <state>current</state>
+        <state>previous</state>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-29 14:59:23</sys_created_on>
         <sys_id>1123d5e883905f101ceeb410feaad31e</sys_id>
