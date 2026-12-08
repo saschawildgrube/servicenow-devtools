@@ -17,18 +17,6 @@
             <name/>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2025-02-12 16:08:05</sys_created_on>
-            <sys_id>3fc20c3733abde10037396382e5c7bb8</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-02-12 16:08:05</sys_updated_on>
-            <text>&lt;span class="annotation-text"&gt;${gs.getMessage('UI Policy Reverse if false Field Description')}&lt;/span&gt;</text>
-            <type display_value="Section Details">19756e5ec3313000bac1addbdfba8f18</type>
-        </sys_ui_annotation>
-        <sys_ui_annotation action="INSERT_OR_UPDATE">
-            <is_plain_text>false</is_plain_text>
-            <name/>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-02-12 16:08:05</sys_created_on>
             <sys_id>b3c20c3733abde10037396382e5c7bb9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
@@ -46,6 +34,18 @@
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2025-02-12 16:08:05</sys_updated_on>
             <text>&lt;span class="annotation-text"&gt;${gs.getMessage('UI Policy On load Field Description')}&lt;/span&gt;</text>
+            <type display_value="Section Details">19756e5ec3313000bac1addbdfba8f18</type>
+        </sys_ui_annotation>
+        <sys_ui_annotation action="INSERT_OR_UPDATE">
+            <is_plain_text>false</is_plain_text>
+            <name/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-02-12 16:08:05</sys_created_on>
+            <sys_id>3fc20c3733abde10037396382e5c7bb8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-02-12 16:08:05</sys_updated_on>
+            <text>&lt;span class="annotation-text"&gt;${gs.getMessage('UI Policy Reverse if false Field Description')}&lt;/span&gt;</text>
             <type display_value="Section Details">19756e5ec3313000bac1addbdfba8f18</type>
         </sys_ui_annotation>
         <sys_ui_element action="INSERT_OR_UPDATE">
