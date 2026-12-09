@@ -27,7 +27,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>image</file_name>
         <hash>8aa03cad7deab30218701d9908dbc8b0d4a706a2a2a03c2044c7743e4e07db37</hash>
         <image_height>63</image_height>

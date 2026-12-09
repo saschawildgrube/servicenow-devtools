@@ -20,7 +20,7 @@
         <sys_update_name>sys_restricted_caller_access_51e1b7d2930a8b102de3b4aa6aba1005</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-11-18 01:00:02</sys_updated_on>
-        <target name="x_snc_devtools_test" target_table="sys_db_object">2e7a44251bcaad106c17fdd49b4bcbc1</target>
+        <target name="x_snc_devtools_test" target_table="sys_db_object">bad161771b3d31107783fdd49b4bcb22</target>
         <target_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</target_scope>
         <target_table>sys_db_object</target_table>
         <target_type>1</target_type>

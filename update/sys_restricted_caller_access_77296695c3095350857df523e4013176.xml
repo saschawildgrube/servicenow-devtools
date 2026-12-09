@@ -4,7 +4,7 @@
         <operation>execute</operation>
         <rca_type>real_rca</rca_type>
         <source>531a51cd1b3a7510eca2777d8b4bcbcf</source>
-        <source_scope display_value="Demo Alpha">98feb6cc1bf6b110eca2777d8b4bcbda</source_scope>
+        <source_scope display_value="">98feb6cc1bf6b110eca2777d8b4bcbda</source_scope>
         <source_table>sys_script_include</source_table>
         <source_type>2</source_type>
         <status>2</status>

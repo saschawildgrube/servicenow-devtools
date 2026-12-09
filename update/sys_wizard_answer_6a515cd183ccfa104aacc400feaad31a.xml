@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_wizard_answer">
+    <sys_wizard_answer action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <answer>Technical Debt</answer>
+        <button_label/>
+        <dependent_value/>
+        <element/>
+        <name>Technical Debt</name>
+        <next_question/>
+        <order>100</order>
+        <payload_name/>
+        <question display_value="Application File" name="Application File">8de6c0711b0231107783fdd49b4bcbee</question>
+        <roles/>
+        <script/>
+        <sys_class_name>sys_wizard_answer</sys_class_name>
+        <sys_created_by>sascha.wildgrube</sys_created_by>
+        <sys_created_on>2025-09-16 15:29:22</sys_created_on>
+        <sys_id>6a515cd183ccfa104aacc400feaad31a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Technical Debt</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_wizard_answer_6a515cd183ccfa104aacc400feaad31a</sys_update_name>
+        <sys_updated_by>sascha.wildgrube</sys_updated_by>
+        <sys_updated_on>2025-09-16 15:29:22</sys_updated_on>
+        <table/>
+        <target_url>x_snc_devtools_technical_debt.do</target_url>
+        <type>1</type>
+    </sys_wizard_answer>
+</record_update>

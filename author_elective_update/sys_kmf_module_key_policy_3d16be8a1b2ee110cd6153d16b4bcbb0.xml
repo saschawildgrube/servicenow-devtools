@@ -23,7 +23,6 @@
         <file_path/>
         <instance_id>566a4f23db32799805ef1729139619de</instance_id>
         <instance_name>cicddemoprod</instance_name>
-        <merge_base/>
         <name>sys_kmf_module_key_policy_3d16be8a1b2ee110cd6153d16b4bcbb0</name>
         <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_kmf_module_key_policy">
     <sys_kmf_module_key_policy action="INSERT_OR_UPDATE">
