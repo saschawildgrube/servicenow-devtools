@@ -812,6 +812,7 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 	<h3>1.149.0 - TODO</h3>
 	<ol>
 		<li>Added GetAppRepoUrl() to read the configured source control URL from sys_repo_config. The sys_app repository URL business rule now uses it.</li>
+		<li>Added GetAppCurrentBranchUrl() to open the configured source control branch in a GitHub-style web interface.</li>
 		<li>IsValidEmail() now considers the plus character.</li>
 		<li>AppCreate() now sets sys_created_by and sys_created_on.</li>
 		<li>Improved IsValidAppName() to consider an alternative dash character used in at least one plugin name.</li>
