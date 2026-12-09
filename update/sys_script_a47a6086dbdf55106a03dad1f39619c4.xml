@@ -31,10 +31,10 @@
 
 	if (current.x_snc_devtools_repo_url == '')
 	{
-		var grRepo = GetRepoConfigRecord(current);
-		if (IsValidRecord(grRepo) == true)
+		var vRepoUrl = GetAppRepoUrl(current);
+		if (vRepoUrl !== false)
 		{
-			current.x_snc_devtools_repo_url = grRepo.url;
+			current.x_snc_devtools_repo_url = vRepoUrl;
 		}
 	}
 
