@@ -14,14 +14,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-09 09:00:00</sys_created_on>
         <sys_id>e51ad48d8aa64f67b393cc770c57fd1c</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>Run Server Side Script</sys_name>
         <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_atf_step_e51ad48d8aa64f67b393cc770c57fd1c</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-09 09:00:00</sys_updated_on>
+        <sys_updated_on>2026-12-11 12:22:26</sys_updated_on>
         <table/>
         <test display_value="DevTools - GetAppRepoUrl">2a05abb8cc324f219fcb609d18a834fc</test>
         <timeout/>
@@ -50,9 +50,9 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-09 09:00:00</sys_created_on>
         <sys_id>abed7e0863fc4783a54a587695824bfb</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-09 09:00:00</sys_updated_on>
+        <sys_updated_on>2026-12-11 12:22:27</sys_updated_on>
         <value>(function(outputs, steps, stepResult, assertEqual)&#13;
 {&#13;
 	var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
@@ -68,14 +68,16 @@
 		test.TestCase(&#13;
 			'Function GetAppRepoUrl()',&#13;
 			GetAppRepoUrl,&#13;
-			{'vApp': vApp},&#13;
+			{&#13;
+				'vApp': vApp&#13;
+			},&#13;
 			vExpected,&#13;
 			TestCase_GetAppRepoUrl_CheckResult);&#13;
 	}&#13;
 &#13;
 	TestCase_GetAppRepoUrl(null, false);&#13;
 &#13;
-	var strScope = 'x_test_app_repo_url';&#13;
+	var strScope = 'x_test_app_repourl';&#13;
 	var strAppSysId = AppCreate('Test App Repo URL', 'scoped', strScope);&#13;
 	if (IsValidSysId(strAppSysId) == false)&#13;
 	{&#13;
@@ -99,9 +101,11 @@
 &#13;
 	var strExpectedUrl = strConfiguredUrl;&#13;
 	TestCase_GetAppRepoUrl(strAppSysId, strExpectedUrl);&#13;
+	TestCase_GetAppRepoUrl(GetAppRecord(strAppSysId), strExpectedUrl);&#13;
 	TestCase_GetAppRepoUrl(strScope, strExpectedUrl);&#13;
 &#13;
 	return test.GetResult();&#13;
+	&#13;
 })(outputs, steps, stepResult, assertEqual);</value>
         <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
     </sys_variable_value>
