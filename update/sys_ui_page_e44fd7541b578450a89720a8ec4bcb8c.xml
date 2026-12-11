@@ -113,6 +113,28 @@ while (grSuites.next())
 		<li>Check out the Application Files that have been created and adjust them as you see fit.</li>
 	</ol>   
 
+	<h3>Application Types</h3>
+	<p>Use the DevTools&#160;<strong>Type</strong>&#160;field on the Application record (<code>sys_app</code>) to describe the application's primary responsibility. The type records an architectural decision. Application scope and dependency records still govern access and deployment.</p>
+	<p>Give each application a clear purpose and an owning team. Group files that implement the same responsibility and usually change together. When unrelated concerns share an application, a change to an integration can force a new version and regression testing of an otherwise unchanged business process. Separate applications let teams version, test and deploy those concerns independently when their interfaces remain compatible.</p>
+	<ul>
+		<li><strong>Platform</strong>&#160;groups the applications that make up an instance stack. Use one Platform app per stack as the release manifest. It depends directly or indirectly on the applications in the release. Keep dependencies pointing from the Platform app to those applications so they can be used independently of the manifest.</li>
+		<li><strong>User Interface</strong>&#160;owns an experience such as a service portal, workspace or mobile interface. It uses the processes and capabilities that provide the underlying behavior.</li>
+		<li><strong>Integration</strong>&#160;owns the connection to an external system, including transport, mappings and error handling. Consider separate inbound and outbound apps when they have different owners or release schedules.</li>
+		<li><strong>Business Capability</strong>&#160;provides a business function either used by several processes, such as a shared service for determining approval authority or may be an umbrella for multiple processes.</li>
+		<li><strong>Business Process</strong>&#160;contains the workflow, states and rules for a specific process, such as Incident Management or a fully custom business process. This also applies to an app that extends a process delivered by ServiceNow.</li>
+		<li><strong>Core</strong>&#160;provides business domain-specific components shared by other applications, such as common data model extensions or APIs. Examples are "ITSM Core", or "CSM Core".</li>
+		<li><strong>Foundation</strong>&#160;provides common platform services such as managing organizational reference data used across applications.</li>
+		<li><strong>Security</strong>&#160;implements a shared security concern such as access governance or data segregation. Keep access rules specific to business processes within the process-specific applications.</li>
+		<li><strong>Operations</strong>&#160;supports running the instance in production, for example by monitoring scheduled jobs or providing tools for operational maintenance.</li>
+		<li><strong>Library</strong>&#160;provides reusable technical components, such as functions and classes that can be used across projects. DevTools is an example.</li>
+		<li><strong>CICD</strong>&#160;automates continuous integration and delivery activities such as builds, automated quality gates and deployments.</li>
+		<li><strong>Developer Productivity</strong>&#160;provides tools developers use in their daily work, such as scaffolding or code generation.</li>
+		<li><strong>Entertainment</strong>&#160;provides an experience intended for recreation, such as a game.</li>
+	</ul>
+	<p>For example, an Incident Management "Business Process" app can own incident states and assignment rules, a "User Interface" app can present incidents to agents through a Workspace, and an Integration app (e.g. to Jira) can synchronize selected incidents with an external system. The User Interface and Integration depend on the related "Core" app (e.g. "ITSM Core" as they interact with the data model extensions on the incident table). A Jira API change can then be delivered in the integration app while the data model ("ITSM Core"), the incident process and the user interface remain unchanged.</p>
+	<p>Split an application when its concerns have different owners or reasons to change. Each additional application brings another version and potentially another cross-application dependency to manage, so keep closely related files together. Declare required dependencies, keep them pointing toward the providers of shared functionality and always avoid circular dependencies.</p>
+	<p>For more guidance, see the chapters "Application Architecture and Dependency Management" and "Application Architecture Design" in&#160;<a href="https://www.wildgrube.com/download/A%20mature%20Development%20and%20Deployment%20Process.pdf" target="_blank">A mature Development and Deployment Process</a>.</p>
+
 	<h3>Building a "Platform" Application</h3>
 	<p>The "Platform" app is special. There should only be one. The "Platform" app represents the instance as a whole and describes dependencies to all other apps that should be deployed on downstream instances. DevTools provides tools to create boilerplate code and configuration for that special "Platform" application. Follow these steps to get started:</p>
 	<ol>
@@ -156,13 +178,13 @@ var strScope = 'x_test_process';
 x_snc_devtools.AppDelete(strScope);
 x_snc_devtools.AppCreate('Test Process','scoped',strScope);
 
-var business_process = x_snc_devtools.BusinessProcessGetExample();
+var business_process = TODO;
 gs.info(x_snc_devtools.RenderValue(business_process));
 
 x_snc_devtools.AppBuilderImplementBusinessProcess(strScope,business_process);	
 	</pre>
-	<p>The function creates various hook points (Business Rules, UI Actions, etc.) which all relay to a process class derived from the&#160;<a href="/sys_script_include.do?sys_id=5aa19d79c36ecb504b4f311f05013192" target="_blank">BusinessProcessAPI</a>&#160;class. This (derived) class is the core and heart of the business process implementation - one script to rule them all.</p>
-	<p>The derived class also contains the object that defines the business process itself - the implementation contains the definition it is based on. The pattern is opinionated and not everyone agrees to it - but it turns out that it is ideal for AI to understand and modify the process - as code and necessary context are right next to each other.</p> 
+	<p>The function creates various hook points (Business Rules, UI Actions, etc.) which all relay to a process class derived from the&#160;<a href="/sys_script_include.do?sys_id=5aa19d79c36ecb504b4f311f05013192" target="_blank">x_snc_devtools.BusinessProcessAPI</a>&#160;class. This (derived) class is the core and heart of the business process implementation - one script to rule them all.</p>
+	<p>The derived class also contains the object that defines the business process itself - the implementation contains the definition it is based on. This pattern is just one out of many other possible (and fit-for-purpose) implementation patterns. Every organization is well-advised to defined their own standard if they see fit - and create their own version of x_snc_devtools.AppBuilderImplementBusinessProcess().</p> 
 
 	<h3>Sending a Prompt to a Large Language Model (LLM)</h3>
 
@@ -809,6 +831,26 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 	
 	<h2 toc-ignore-children="true">Release Notes</h2>
 
+	<h3>1.149.0 - 2026-12-11</h3>
+	<ol>
+		<li>Added the "Application Types" chapter to the manual.</li>
+		<li>Added GetAppRepoUrl() to read the configured source control URL from sys_repo_config. The sys_app repository URL business rule now uses it.</li>
+		<li>Added GetAppCurrentBranchUrl() to open the configured branch on GitHub, Azure DevOps, GitLab, or Bitbucket. It returns the repository URL when a branch link cannot be built.</li>
+		<li>The Application Overview based on HtmlRenderApplications() now uses GetAppCurrentBranchUrl() to render the link to the current branch in the repository.</li>
+		<li>IsValidEmail() now considers the plus character.</li>
+		<li>AppCreate() now sets sys_created_by and sys_created_on.</li>
+		<li>Added "DevTools" view for sys_user.</li>
+		<li>Improved IsValidAppName() to consider an alternative dash character used in at least one plugin name.</li>
+		<li>Improved SourceControl*() functions to return early on failure and call SourceControlCoolDown() only once.</li>
+		<li>Improved function IsTechnicalUser() to be more strict on the immutable OOTB technical user "playbook.automation_runner".</li>
+		<li>Improved InstanceScanSuiteOnApp() to avoid the temporary admin user to be left over in case of a request error.</li>
+		<li>Dependency view page now shows the graph by default.</li>
+		<li>Fixed Dependency display in DocumentationAPI::RenderDependencies() for Plugins and Store Apps.</li>
+		<li>Application status page now shows the linked configured repo.</li>
+		<li>Added more patterns to GetEvaluatorErrorExceptionPatterns().</li>
+	</ol>
+
+
 	<h3>1.148.0 - 2026-11-24</h3>
 	<ol>
 		<li>DevTools is fully tested with Brazil.</li>
@@ -824,7 +866,7 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 		<li>Added function IsPotentialTechnicalUser().</li>
 		<li>Added function FixTechnicalUser().</li>
 		<li>Added UI Action "Fix Technical User".</li>
-		<li>IsTechnicalUser() now considers AI users (users with identity_type = "ai_agent") is technical users but does not require the technical user naming convention.</li>
+		<li>IsTechnicalUser() now considers AI users (users with identity_type = "ai_agent") as technical users but does not require the technical user naming convention.</li>
 		<li>IsTechnicalUser() now accepts the following immutable OOTB technichal users: playbook.automation_runner and mid_server_default.</li>
 		<li>Added function BusinessProcessGetMermaidState().</li>
 		<li>Added function BusinessProcessGetMermaidSwimlanes().</li>
@@ -3608,14 +3650,14 @@ gs.invalidateCache();
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2020-02-27 11:17:42</sys_created_on>
         <sys_id>e44fd7541b578450a89720a8ec4bcb8c</sys_id>
-        <sys_mod_count>2787</sys_mod_count>
+        <sys_mod_count>2804</sys_mod_count>
         <sys_name>manual</sys_name>
         <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_ui_page_e44fd7541b578450a89720a8ec4bcb8c</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-11-24 08:31:55</sys_updated_on>
+        <sys_updated_on>2026-12-11 13:46:32</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>e44fd7541b578450a89720a8ec4bcb8c</id>

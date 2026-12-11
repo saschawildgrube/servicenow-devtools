@@ -21,6 +21,25 @@
 
 	var strHtml = '';
 	var bError = false;
+	var strErrorDetails = 'see below for details!';
+
+	function HasDependencyIssues(oPackage)
+	{
+		var aDependencies = GetArrayValue(GetValue(oPackage,'_dependencies'));
+		for (var nDependency = 0; nDependency < aDependencies.length; nDependency++)
+		{
+			var oDependency = aDependencies[nDependency];
+			if (GetStringValue(GetValue(oDependency,'dependency_status')) != 'ok')
+			{
+				return true;
+			}
+			if (HasDependencyIssues(oDependency) == true)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
 			
 	function HtmlRenderPackage(oPackage,nLevel)
 	{
@@ -190,6 +209,9 @@
 			return HtmlRenderError('Could not identify the given package or its dependencies!');
 		}	
 
+		bError = HasDependencyIssues(oPackage);
+		strErrorDetails = 'see details in tree or list mode!';
+
 		var strMermaidCode = DependencyTreeGetMermaid(oPackage); 
 		strHtml += HtmlRenderMermaid(strMermaidCode);
 	}	
@@ -212,7 +234,7 @@
 	if (bError == true)
 	{
 		strHtml =
-			HtmlRenderError('At least one circular dependency, missing package or incompatible package version has been detected, see below for details!')
+			HtmlRenderError('At least one circular dependency, missing package or incompatible package version has been detected, ' + strErrorDetails)
 			+ '<div style="height: 10px;"></div>' 
 			+ strHtml;
 	}	

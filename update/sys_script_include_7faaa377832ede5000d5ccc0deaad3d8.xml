@@ -52,6 +52,9 @@
 	grApp.initialize();
 	grApp.name = strName;
 	grApp.runtime_access_tracking = 'permissive';
+	var gdtCreatedOn = new GlideDateTime();
+	grApp.setValue('sys_created_by', gs.getUserName());
+	grApp.setValue('sys_created_on', gdtCreatedOn.getValue());
 	if (strType == 'global')
 	{
 		grApp.scope = 'global';

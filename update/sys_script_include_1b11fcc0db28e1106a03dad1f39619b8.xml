@@ -19,7 +19,7 @@
 	var aHidePackages = [];
 	if (strMode == '')
 	{
-		strMode = 'tree';
+		strMode = 'graph';
 	}
 	if (strMode == 'tree')
 	{
@@ -33,6 +33,11 @@
 	strHtml += HtmlRenderTabNavigation(
 		[
 			{
+				id: 'graph',
+				text: 'Dependency Graph',
+				url: '?package='+strPackage+'&mode=graph&hide='+strHide
+			},
+			{
 				id: 'tree',
 				text: 'Dependency Tree',
 				url: '?package='+strPackage+'&mode=tree&hide='+strHide
@@ -41,11 +46,6 @@
 				id: 'list',
 				text: 'Dependency List',
 				url: '?package='+strPackage+'&mode=list&hide='+strHide
-			},
-			{
-				id: 'graph',
-				text: 'Dependency Graph',
-				url: '?package='+strPackage+'&mode=graph&hide='+strHide
 			}
 		],
 		strMode);

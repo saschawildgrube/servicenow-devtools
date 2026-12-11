@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 00:00:00</sys_created_on>
+        <sys_id>0eb32c2e45ca4840b168dbf090d182ec</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_atf_step_0eb32c2e45ca4840b168dbf090d182ec</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:49:06</sys_updated_on>
+        <table/>
+        <test display_value="DevTools - InstanceScanSuiteOnInstance">fbe04299bbae49ad801bf0f8e016df03</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=0eb32c2e45ca4840b168dbf090d182ec"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>0eb32c2e45ca4840b168dbf090d182ec</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 00:00:00</sys_created_on>
+        <sys_id>7f1be89aa9174b4293948cd41c3541fa</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 10:49:06</sys_updated_on>
+        <value>(function(outputs, steps, stepResult, assertEqual)&#13;
+{&#13;
+	var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
+	test.SetResult(true);&#13;
+&#13;
+	if (WaitForInstanceScan() == true)&#13;
+	{&#13;
+		test.SetResult(false);&#13;
+		test.Log('Another Instance Scan is still running. Run the test again after it finishes.');&#13;
+		return test.GetResult();&#13;
+	}&#13;
+&#13;
+	var strCheckName = 'Test DevTools Application scan ' + GetPseudoSysId();&#13;
+&#13;
+	function TestCase_InstanceScanSuiteOnInstance(vSuite, bDetailed, bExpected)&#13;
+	{&#13;
+		function TestCase_InstanceScanSuiteOnInstance_CheckResult(vInput, bExpected, vResult)&#13;
+		{&#13;
+			if (bExpected == false)&#13;
+			{&#13;
+				return (vResult === false);&#13;
+			}&#13;
+			if (IsValidSysId(GetValue(vResult, 'sys_id')) == false)&#13;
+			{&#13;
+				return false;&#13;
+			}&#13;
+&#13;
+			var check = GetValue(vResult, 'checks', strCheckSysId);&#13;
+			if (GetValue(check, 'name') != strCheckName)&#13;
+			{&#13;
+				return false;&#13;
+			}&#13;
+			if (bDetailed == true)&#13;
+			{&#13;
+				return (GetValue(check, 'sys_id') == strCheckSysId);&#13;
+			}&#13;
+			return true;&#13;
+		}&#13;
+&#13;
+&#13;
+		test.TestCase(&#13;
+			'Function InstanceScanSuiteOnInstance()',&#13;
+			InstanceScanSuiteOnInstance,&#13;
+			{&#13;
+				'Suite': vSuite,&#13;
+				'Detailed': bDetailed&#13;
+			},&#13;
+			bExpected,&#13;
+			TestCase_InstanceScanSuiteOnInstance_CheckResult);&#13;
+	}&#13;
+&#13;
+	TestCase_InstanceScanSuiteOnInstance('', false, false);&#13;
+&#13;
+	var grSuite = InstanceScanGetTempSuite();&#13;
+	if (IsValidRecord(grSuite) == false)&#13;
+	{&#13;
+		test.Log('Could not create the temporary scan suite.');&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+	var strSuiteSysId = GetStringValue(grSuite.sys_id);&#13;
+&#13;
+	var grCheck = new GlideRecord('scan_table_check');&#13;
+	grCheck.initialize();&#13;
+	grCheck.sys_scope = 'global';&#13;
+	grCheck.name = strCheckName;&#13;
+	grCheck.short_description = 'Exercises table check execution on applications.';&#13;
+	grCheck.category = 'performance';&#13;
+	grCheck.priority = '1';&#13;
+	grCheck.active = true;&#13;
+	grCheck.table = 'sys_app';&#13;
+	grCheck.advanced = true;&#13;
+	grCheck.script = '(function(engine) { return; })(engine);';&#13;
+	var strCheckSysId = GlideRecordInsert(grCheck);&#13;
+	if (IsValidSysId(strCheckSysId) == false)&#13;
+	{&#13;
+		test.Log('Could not create the temporary application scan check.');&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+&#13;
+	var values = {suite: strSuiteSysId, check: strCheckSysId, sys_scope: 'global'};&#13;
+	var strSuiteCheckSysId = RecordQueryOrInsert('scan_check_suite_check', values, values, true);&#13;
+	if (IsValidSysId(strSuiteCheckSysId) == false)&#13;
+	{&#13;
+		test.Log('Could not add the application scan check to the temporary suite.');&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+&#13;
+	TestCase_InstanceScanSuiteOnInstance(strSuiteSysId, false, true);&#13;
+	TestCase_InstanceScanSuiteOnInstance(grSuite, true, true);&#13;
+&#13;
+	return test.GetResult();&#13;
+&#13;
+})(outputs, steps, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>0eb32c2e45ca4840b168dbf090d182ec</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 00:00:00</sys_created_on>
+        <sys_id>abfdac9148ad479888afdc116cee968e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 00:00:00</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+</record_update>

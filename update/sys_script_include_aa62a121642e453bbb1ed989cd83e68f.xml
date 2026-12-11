@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_snc_devtools.GetAppCurrentBranchUrl</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Returns the current branch web URL for a supported source control provider, falling back to the configured repository URL.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>GetAppCurrentBranchUrl</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[function GetAppCurrentBranchUrl(vApp)
+{
+	var strRepoUrl = GetAppRepoUrl(vApp);
+	if (strRepoUrl === false)
+	{
+		return '';
+	}
+	if (strRepoUrl == '')
+	{
+		return strRepoUrl;
+	}
+
+	var strBranch = GetAppCurrentBranch(vApp);
+	if (strBranch === false)
+	{
+		return strRepoUrl;
+	}
+	if (strBranch == '')
+	{
+		return strRepoUrl;
+	}
+
+	var strUrlWithoutUserInfo = strRepoUrl.replace(/^(https?:\/\/)[^\/?#@]*@/i, '$1');
+	var url = ParseUrl(strUrlWithoutUserInfo);
+	if (url === false)
+	{
+		return strRepoUrl;
+	}
+
+	var strHost = url.host.toLowerCase();
+	var strPath = url.path.replace(/\/+$/, '');
+	if (strPath == '')
+	{
+		return strRepoUrl;
+	}
+	var strBranchEncoded = encodeURIComponent(strBranch);
+	var strAuthority = url.host;
+	if (url.port != '')
+	{
+		strAuthority += ':' + url.port;
+	}
+	var strWebUrl = url.protocol + '://' + strAuthority + '/' + strPath;
+
+	if (strHost == 'dev.azure.com' || /\.visualstudio\.com$/.test(strHost))
+	{
+		if (/\/_git\/[^/]+$/i.test(strPath))
+		{
+			return strWebUrl + '?version=GB' + strBranchEncoded;
+		}
+		return strRepoUrl;
+	}
+
+	var strBranchPath = strBranchEncoded.replace(/%2F/g, '/');
+	strWebUrl = strWebUrl.replace(/\.git$/, '');
+	if (strHost == 'github.com')
+	{
+		return strWebUrl + '/tree/' + strBranchPath;
+	}
+	if (strHost == 'gitlab.com')
+	{
+		return strWebUrl + '/-/tree/' + strBranchPath;
+	}
+	if (strHost == 'bitbucket.org')
+	{
+		return strWebUrl + '/src/' + strBranchEncoded + '/';
+	}
+
+	return strRepoUrl;
+}]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:00:00</sys_created_on>
+        <sys_id>aa62a121642e453bbb1ed989cd83e68f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>GetAppCurrentBranchUrl</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_script_include_aa62a121642e453bbb1ed989cd83e68f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:00:00</sys_updated_on>
+        <x_snc_devtools_sys_ui_script/>
+    </sys_script_include>
+</record_update>

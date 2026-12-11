@@ -799,19 +799,66 @@ DocumentationAPI.prototype =
 			strHtml += '<ul>';
 			while (grDep.next())
 			{
+				var strDependencyId = GetStringValue(grDep.getValue('dependency'));
+				var strPackageClass = GetStringValue(grDep.getValue('package_class'));
+				var strSource = GetStringValue(grDep.getValue('source'));
+				if (strPackageClass == '' || (strPackageClass == 'sys_plugins' && strSource == ''))
+				{
+					var grPackage = GetRecord('sys_package',strDependencyId);
+					if (IsValidRecord(grPackage) == true)
+					{
+						strPackageClass = GetStringValue(grPackage.getRecordClassName());
+						if (strPackageClass == 'sys_plugins' && strSource == '')
+						{
+							strSource = GetStringValue(grPackage.getValue('source'));
+						}
+					}
+				}
+
+				var strName = GetStringValue(grDep.getValue('name'));
 				var strDetails = '';
 				strDetails += 'Compatible Versions: '+grDep.versions + '<br/>';
-				strDetails += 'Repository url:&#160;'+HtmlRenderLink(grDep.repo_url,'',true) + '<br/>';
+				if (strPackageClass == 'sys_plugins')
+				{
+					strName += ' (Plugin)';
+					if (strSource != '')
+					{
+						strDetails += 'Plugin ID: '+strSource+'<br/>';
+					}
+				}
+				else if (strPackageClass == 'sys_store_app')
+				{
+					strName += ' (Store App)';
+				}
+				else
+				{
+					strDetails += 'Repository url:&#160;'+HtmlRenderLink(grDep.repo_url,'',true) + '<br/>';
+				}
 				strDetails += grDep.reason + '<br/>';
-			
+
 				var strLink = GetStringValue(grDep.documentation_url);
 				if (IsValidUrl(strLink) == false)
 				{
-					strLink = GetRecordPath('sys_app',grDep.dependency);
+					if (strPackageClass == 'sys_plugins' && strSource != '')
+					{
+						strLink = GetInstanceUrl() + GetAppManagerPath(strSource);
+					}
+					else if (strPackageClass == 'sys_store_app' && strDependencyId != '')
+					{
+						strLink = GetInstanceUrl() + GetAppManagerPath(strDependencyId);
+					}
+					else if (strPackageClass == 'sys_plugins' || strPackageClass == 'sys_store_app')
+					{
+						strLink = GetRecordPath('sys_package',strDependencyId);
+					}
+					else
+					{
+						strLink = GetRecordPath('sys_app',strDependencyId);
+					}
 				}
-			
+
 				strHtml += this.RenderListItem(
-					grDep.getValue('name'),
+					strName,
 					strLink,
 					strDetails);
 			}

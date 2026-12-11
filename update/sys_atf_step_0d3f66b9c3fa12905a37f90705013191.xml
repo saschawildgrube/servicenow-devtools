@@ -14,14 +14,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2024-12-31 16:46:21</sys_created_on>
         <sys_id>0d3f66b9c3fa12905a37f90705013191</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Run Server Side Script</sys_name>
         <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_atf_step_0d3f66b9c3fa12905a37f90705013191</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-17 08:04:48</sys_updated_on>
+        <sys_updated_on>2026-12-11 11:58:17</sys_updated_on>
         <table/>
         <test display_value="DevTools - GetRepoConfigRecord">b83f66b9c3fa12905a37f9070501317a</test>
         <timeout/>
@@ -36,9 +36,9 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2024-12-31 16:46:21</sys_created_on>
         <sys_id>c53f66b9c3fa12905a37f90705013193</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-17 08:04:48</sys_updated_on>
+        <sys_updated_on>2026-12-11 11:58:17</sys_updated_on>
         <value>(function(outputs, steps, stepResult, assertEqual)&#13;
 {&#13;
 	var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
@@ -76,18 +76,14 @@
 &#13;
 	TestCase_GetRepoConfigRecord(null,false);&#13;
 &#13;
-	var grApp = new GlideRecord('sys_app');&#13;
-	grApp.name = 'Test Alpha';&#13;
-	grApp.scope = 'x_test_alpha';&#13;
-	var strAppSysId = GlideRecordInsert(grApp);&#13;
-&#13;
+	var strAppSysId = AppCreate('Test Alpha','scoped','x_test_alpha');&#13;
 	&#13;
 	TestCase_GetRepoConfigRecord('test',false);&#13;
 	TestCase_GetRepoConfigRecord(strAppSysId,false);&#13;
 &#13;
 &#13;
 	var grRepoConfig = new GlideRecord('sys_repo_config');&#13;
-	grRepoConfig.sys_app = grApp.sys_id;&#13;
+	grRepoConfig.sys_app = strAppSysId;&#13;
 	grRepoConfig.url = 'https://github.com/test/test.git';&#13;
 	var strRepoConfigSysid = GlideRecordInsert(grRepoConfig);&#13;
 &#13;
@@ -95,8 +91,8 @@
 	TestCase_GetRepoConfigRecord(grRepoConfig.sys_id,true);&#13;
 &#13;
 	TestCase_GetRepoConfigRecord('x_test_alpha',true);&#13;
-	TestCase_GetRepoConfigRecord(grApp,true);&#13;
-	TestCase_GetRepoConfigRecord(grApp.sys_id,true);&#13;
+	TestCase_GetRepoConfigRecord(GetAppRecord(strAppSysId),true);&#13;
+	TestCase_GetRepoConfigRecord(strAppSysId,true);&#13;
 	TestCase_GetRepoConfigRecord('https://github.com/test/test.git',true);&#13;
 &#13;
 	return test.GetResult();&#13;

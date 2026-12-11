@@ -54,26 +54,26 @@
 		return false;
 	}
 
-	try
-	{
-		var request = new sn_ws.RESTMessageV2();
-		request.setEndpoint(strUrl);
-		request.setHttpMethod('POST');
-		request.setRequestHeader("Accept","application/json");
-		request.setBasicAuth('technical.devtools.instancescan.'+strUserNamePostFix,strPassword);
-		request.setRequestBody(strBody);
-		var response = request.execute();
-	}
-	catch (e)
+	var strResponse = HttpRequest({
+		url: strUrl,
+		method: 'post',
+		headers: [{name: 'Accept', value: 'application/json'}],
+		basicauth: {
+			username: 'technical.devtools.instancescan.'+strUserNamePostFix,
+			password: strPassword
+		},
+		requestbody: strBody
+	});
+
+	var grUserDelete = GetUserRecord(strUserSysId);
+	GlideRecordDelete(grUserDelete);
+
+	if (strResponse === false)
 	{
 		Error('Failed to perform the REST API call!');
 		return false;
 	}
 
-	var grUserDelete = GetUserRecord(strUserSysId);
-	GlideRecordDelete(grUserDelete);
-	
-	var strResponse = response.getBody();
 	var result = ParseJson(strResponse);
 
 	var strProgressSysId = GetValue(result,'result','links','progress','id');
@@ -95,13 +95,13 @@
 		if (grProgress.get(strProgressSysId))
 		{
 			var strState = GetStringValue(grProgress.state);  
-			if (strState != 'starting' && strState != 'running')
+			if (strState == 'starting' || strState == 'running')
 			{
-				bProgress = false;
+				strMessage = GetStringValue(grProgress.message);  
 			}
 			else
 			{
-				strMessage = GetStringValue(grProgress.message);  
+				bProgress = false;
 			}
 		}
 		else

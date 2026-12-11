@@ -122,18 +122,7 @@
 			strLinks += '&#160;|&#160;';
 			strLinks += HtmlRenderLink(strDocUrl,'Docs',true);
 		}
-/*
-		var strRepoUrl = GetStringValue(app.x_snc_devtools_repo_url);
-		if (strRepoUrl != '')
-		{
-			if (strLinks != '')
-			{
-				strLinks += '&#160;|&#160;';
-			}
-			strLinks += HtmlRenderLink(strRepoUrl,'Repo',true);
-		}		
-*/		
-	
+
 		aRow.push(strLinks);
 		
 		
@@ -142,17 +131,7 @@
 		{
 			strCurrentBranch = '';
 		}
-		var strRepoUrl = GetStringValue(app.x_snc_devtools_repo_url);
-		if (strRepoUrl == '')
-		{
-			var grRepo = new GlideRecord('sys_repo_config');
-			grRepo.addQuery('sys_app','=',app.sys_id);
-			grRepo.query();
-			if (grRepo.next())
-			{
-				strRepoUrl = GetStringValue(grRepo.url);
-			}
-		}
+		var strRepoUrl = GetAppCurrentBranchUrl(app.sys_id);
 		if (strRepoUrl != '')
 		{
 			strCurrentBranch = HtmlRenderLink(strRepoUrl,strCurrentBranch,true);
@@ -161,9 +140,7 @@
 			if (nUncommittedFiles > 0)
 			{
 				strCurrentBranch += '('+nUncommittedFiles+')';
-				//strCurrentBranch += nUncommittedFiles + ' file(s) uncommitted';
 			}
-			
 		}		
 		aRow.push(strCurrentBranch);	
 
@@ -262,14 +239,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-01-19 12:31:40</sys_created_on>
         <sys_id>37fa673b83cf165000d5ccc0deaad33b</sys_id>
-        <sys_mod_count>25</sys_mod_count>
+        <sys_mod_count>28</sys_mod_count>
         <sys_name>HtmlRenderApplications</sys_name>
         <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_script_include_37fa673b83cf165000d5ccc0deaad33b</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-11-20 16:27:28</sys_updated_on>
+        <sys_updated_on>2026-12-09 10:20:51</sys_updated_on>
         <x_snc_devtools_sys_ui_script/>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">

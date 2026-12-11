@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_snc_devtools.InstanceScanSuiteOnInstance</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Runs a scan suite against the entire instance. Pass the suite sys_id or GlideRecord and set bDetailed to include detailed findings and checks. Returns scan results or false if the scan cannot be completed.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>InstanceScanSuiteOnInstance</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[function InstanceScanSuiteOnInstance(vSuite, bDetailed)
+{
+	if (InstanceScanIsRunning() == true)
+	{
+		LogError('InstanceScanSuiteOnInstance: Instance Scan is already running.');
+		return false;
+	}
+
+	var grSuite = GetRecord('scan_check_suite', vSuite);
+	if (IsValidRecord(grSuite) == false)
+	{
+		LogError('InstanceScanSuiteOnInstance: The scan suite could not be loaded.');
+		return false;
+	}
+
+	var strSuiteSysId = GetStringValue(grSuite.sys_id);
+	var strProgressSysId = '';
+	try
+	{
+		var scan = new sn_instance_scan.ScanInstance();
+		strProgressSysId = scan.triggerSuiteScan(strSuiteSysId);
+	}
+	catch (e)
+	{
+		LogError('InstanceScanSuiteOnInstance: Failed to start the scan. ' + e);
+		return false;
+	}
+
+	if (IsValidSysId(strProgressSysId) == false)
+	{
+		LogError('InstanceScanSuiteOnInstance: The scan did not return a progress ID.');
+		return false;
+	}
+
+	if (WaitForWorker(strProgressSysId, 1) == false)
+	{
+		LogError('InstanceScanSuiteOnInstance: Could not wait for the scan to finish.');
+		return false;
+	}
+
+	var grScanResult = new GlideRecord('scan_result');
+	grScanResult.addQuery('progress_id', '=', strProgressSysId);
+	grScanResult.query();
+	grScanResult.next();
+	if (IsValidRecord(grScanResult) == false)
+	{
+		LogError('InstanceScanSuiteOnInstance: Could not load the scan results.');
+		return false;
+	}
+
+	return InstanceScanGetScanResults(grScanResult.sys_id, bDetailed);
+}]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 00:00:00</sys_created_on>
+        <sys_id>9b2414553bf443aeb8528287b71fabdc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>InstanceScanSuiteOnInstance</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_script_include_9b2414553bf443aeb8528287b71fabdc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 00:00:00</sys_updated_on>
+        <x_snc_devtools_sys_ui_script/>
+    </sys_script_include>
+</record_update>
