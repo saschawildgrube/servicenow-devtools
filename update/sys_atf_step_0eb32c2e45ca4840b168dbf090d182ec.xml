@@ -56,6 +56,7 @@
         <value>(function(outputs, steps, stepResult, assertEqual)&#13;
 {&#13;
 	var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
+&#13;
 	test.SetResult(true);&#13;
 &#13;
 	if (WaitForInstanceScan() == true)&#13;
@@ -65,17 +66,17 @@
 		return test.GetResult();&#13;
 	}&#13;
 &#13;
-	function CheckResult(vInput, bExpected, vResult)&#13;
-	{&#13;
-		if (bExpected == false)&#13;
-		{&#13;
-			return (vResult === false);&#13;
-		}&#13;
-		return IsValidSysId(GetValue(vResult, 'sys_id'));&#13;
-	}&#13;
-&#13;
 	function TestCase_InstanceScanSuiteOnInstance(vSuite, bDetailed, bExpected)&#13;
 	{&#13;
+		function TestCase_InstanceScanSuiteOnInstance_CheckResult(vInput, bExpected, vResult)&#13;
+		{&#13;
+			if (bExpected == false)&#13;
+			{&#13;
+				return (vResult === false);&#13;
+			}&#13;
+			return IsValidSysId(GetValue(vResult, 'sys_id'));&#13;
+		}&#13;
+&#13;
 		test.TestCase(&#13;
 			'Function InstanceScanSuiteOnInstance()',&#13;
 			InstanceScanSuiteOnInstance,&#13;
@@ -84,7 +85,7 @@
 				'Detailed': bDetailed&#13;
 			},&#13;
 			bExpected,&#13;
-			CheckResult);&#13;
+			TestCase_InstanceScanSuiteOnInstance_CheckResult);&#13;
 	}&#13;
 &#13;
 	TestCase_InstanceScanSuiteOnInstance('', false, false);&#13;
@@ -93,6 +94,7 @@
 	TestCase_InstanceScanSuiteOnInstance(strSuiteSysId, true, true);&#13;
 &#13;
 	return test.GetResult();&#13;
+&#13;
 })(outputs, steps, stepResult, assertEqual);</value>
         <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
     </sys_variable_value>
