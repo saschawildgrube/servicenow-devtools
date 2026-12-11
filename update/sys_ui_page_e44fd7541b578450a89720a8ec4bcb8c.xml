@@ -114,26 +114,26 @@ while (grSuites.next())
 	</ol>   
 
 	<h3>Application Types</h3>
-	<p>Use the DevTools <strong>Type</strong> field on the Application record (<code>sys_app</code>) to describe the application's primary responsibility. The type records an architectural decision. Application scope and dependency records still govern access and deployment.</p>
+	<p>Use the DevTools&#160;<strong>Type</strong>&#160;field on the Application record (<code>sys_app</code>) to describe the application's primary responsibility. The type records an architectural decision. Application scope and dependency records still govern access and deployment.</p>
 	<p>Give each application a clear purpose and an owning team. Group files that implement the same responsibility and usually change together. When unrelated concerns share an application, a change to an integration can force a new version and regression testing of an otherwise unchanged business process. Separate applications let teams version, test and deploy those concerns independently when their interfaces remain compatible.</p>
 	<ul>
-		<li><strong>Platform</strong> groups the applications that make up an instance stack. Use one Platform app per stack as the release manifest. It depends directly or indirectly on the applications in the release. Keep dependencies pointing from the Platform app to those applications so they can be used independently of the manifest.</li>
-		<li><strong>User Interface</strong> owns an experience such as a service portal, workspace or mobile interface. It uses the processes and capabilities that provide the underlying behavior.</li>
-		<li><strong>Integration</strong> owns the connection to an external system, including transport, mappings and error handling. Consider separate inbound and outbound apps when they have different owners or release schedules.</li>
-		<li><strong>Business Capability</strong> provides a business function used by several processes, such as a shared service for determining approval authority.</li>
-		<li><strong>Business Process</strong> owns the workflow, states and rules for a specific process, such as Incident Management. This also applies to an app that extends a process delivered by ServiceNow.</li>
-		<li><strong>Core</strong> provides customer- or instance-specific components shared by other applications, such as common data model extensions or APIs. Keep consumer-specific logic in the applications that use it.</li>
-		<li><strong>Foundation</strong> provides common platform services such as managing organizational reference data used across applications.</li>
-		<li><strong>Security</strong> implements a shared security concern such as access governance or data segregation. Keep access rules specific to a business process with that process.</li>
-		<li><strong>Operations</strong> supports running the instance in production, for example by monitoring scheduled jobs or providing tools for operational maintenance.</li>
-		<li><strong>Library</strong> provides reusable technical components, such as functions and classes that can be used across projects. DevTools is an example.</li>
-		<li><strong>CICD</strong> automates continuous integration and delivery activities such as builds, automated quality gates and deployments.</li>
-		<li><strong>Developer Productivity</strong> provides tools developers use in their daily work, such as scaffolding or code generation.</li>
-		<li><strong>Entertainment</strong> provides an experience intended for recreation, such as a game.</li>
+		<li><strong>Platform</strong>&#160;groups the applications that make up an instance stack. Use one Platform app per stack as the release manifest. It depends directly or indirectly on the applications in the release. Keep dependencies pointing from the Platform app to those applications so they can be used independently of the manifest.</li>
+		<li><strong>User Interface</strong>&#160;owns an experience such as a service portal, workspace or mobile interface. It uses the processes and capabilities that provide the underlying behavior.</li>
+		<li><strong>Integration</strong>&#160;owns the connection to an external system, including transport, mappings and error handling. Consider separate inbound and outbound apps when they have different owners or release schedules.</li>
+		<li><strong>Business Capability</strong>&#160;provides a business function used by several processes, such as a shared service for determining approval authority.</li>
+		<li><strong>Business Process</strong>&#160;owns the workflow, states and rules for a specific process, such as Incident Management. This also applies to an app that extends a process delivered by ServiceNow.</li>
+		<li><strong>Core</strong>&#160;provides customer- or instance-specific components shared by other applications, such as common data model extensions or APIs. Keep consumer-specific logic in the applications that use it.</li>
+		<li><strong>Foundation</strong>&#160;provides common platform services such as managing organizational reference data used across applications.</li>
+		<li><strong>Security</strong>&#160;implements a shared security concern such as access governance or data segregation. Keep access rules specific to a business process with that process.</li>
+		<li><strong>Operations</strong>&#160;supports running the instance in production, for example by monitoring scheduled jobs or providing tools for operational maintenance.</li>
+		<li><strong>Library</strong>&#160;provides reusable technical components, such as functions and classes that can be used across projects. DevTools is an example.</li>
+		<li><strong>CICD</strong>&#160;automates continuous integration and delivery activities such as builds, automated quality gates and deployments.</li>
+		<li><strong>Developer Productivity</strong>&#160;provides tools developers use in their daily work, such as scaffolding or code generation.</li>
+		<li><strong>Entertainment</strong>&#160;provides an experience intended for recreation, such as a game.</li>
 	</ul>
 	<p>For example, an Incident Management app can own incident states and assignment rules, a workspace app can present incidents to agents, and a Jira integration app can synchronize selected incidents. The workspace and integration depend on the interfaces exposed by the process app. A Jira API change can then be delivered in the integration app while agents continue using the same incident workflow.</p>
 	<p>Split an application when its concerns have different owners, consumers or reasons to change. Each additional application brings another version and potentially another cross-scope dependency to manage, so keep closely related files together. Declare required dependencies, keep them pointing toward the providers of shared functionality and avoid circular dependencies.</p>
-	<p>For more guidance, see the chapters "Application Architecture and Dependency Management" and "Application Architecture Design" in <a href="https://www.wildgrube.com/download/A%20mature%20Development%20and%20Deployment%20Process.pdf" target="_blank">A mature Development and Deployment Process</a>.</p>
+	<p>For more guidance, see the chapters "Application Architecture and Dependency Management" and "Application Architecture Design" in&#160;<a href="https://www.wildgrube.com/download/A%20mature%20Development%20and%20Deployment%20Process.pdf" target="_blank">A mature Development and Deployment Process</a>.</p>
 
 	<h3>Building a "Platform" Application</h3>
 	<p>The "Platform" app is special. There should only be one. The "Platform" app represents the instance as a whole and describes dependencies to all other apps that should be deployed on downstream instances. DevTools provides tools to create boilerplate code and configuration for that special "Platform" application. Follow these steps to get started:</p>
