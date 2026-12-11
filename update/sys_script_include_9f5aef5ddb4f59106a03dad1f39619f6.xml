@@ -54,25 +54,19 @@
 		return false;
 	}
 
-	var strResponse;
-	try
-	{
-		strResponse = HttpRequest({
-			url: strUrl,
-			method: 'post',
-			headers: [{name: 'Accept', value: 'application/json'}],
-			basicauth: {
-				username: 'technical.devtools.instancescan.'+strUserNamePostFix,
-				password: strPassword
-			},
-			requestbody: strBody
-		});
-	}
-	finally
-	{
-		var grUserDelete = GetUserRecord(strUserSysId);
-		GlideRecordDelete(grUserDelete);
-	}
+	var strResponse = HttpRequest({
+		url: strUrl,
+		method: 'post',
+		headers: [{name: 'Accept', value: 'application/json'}],
+		basicauth: {
+			username: 'technical.devtools.instancescan.'+strUserNamePostFix,
+			password: strPassword
+		},
+		requestbody: strBody
+	});
+
+	var grUserDelete = GetUserRecord(strUserSysId);
+	GlideRecordDelete(grUserDelete);
 
 	if (strResponse === false)
 	{
