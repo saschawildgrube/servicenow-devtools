@@ -51,6 +51,8 @@ For safety reasons the current date (as an iso formatted string) must be passed 
 //		}
 	}
 
+	installer.RecordSetValue('Require oauth_admin for the System OAuth menu','sys_app_application','00e98433d7112100f20bc8170e610354','roles','oauth_admin');
+
 	// Self Service Menu
 	installer.ActivateAppMenu('08771d0cc0a8016401f604303b94b999',false);
 		
