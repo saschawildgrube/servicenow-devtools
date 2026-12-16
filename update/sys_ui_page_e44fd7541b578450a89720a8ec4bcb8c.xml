@@ -835,6 +835,8 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 	<ol>
 		<li>AppBuilderPlatform() no longer sets the default technical user when creating the "Nightly QA" Scheduled Job.</li>
 		<li>DevTools form view on sys_user now also shows "Created On".</li>
+		<li>InstanceReset() now requires the "oauth_admin" role to see the "System OAuth" menu.</li>
+		<li>InstanceReset() now requires the "admin" role to see the "Cartographer" menu.</li>
 	</ol>
 
 
