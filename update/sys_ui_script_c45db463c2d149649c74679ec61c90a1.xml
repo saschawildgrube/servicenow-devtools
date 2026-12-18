@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_script">
+    <sys_ui_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Confirm installation script execution and show background progress.</description>
+        <global>true</global>
+        <ignore_in_now_experience>false</ignore_in_now_experience>
+        <name>x_snc_devtools.RunInstallScripts</name>
+        <script><![CDATA[function RunInstallScripts(strAppSysId)
+{
+	var strTitle = 'Run Install Scripts';
+	var strStart = '';
+	var strEnd = '';
+
+	function GetLogTime()
+	{
+		var date = new Date(GetTimeNow());
+		var strIso = date.toISOString();
+		var strTime = strIso.substring(0,19);
+		return strTime.replace('T',' ');
+	}
+
+	DoModalConfirm(
+		strTitle,
+		'Run installation scripts for this application and all its dependencies?',
+		OnConfirm);
+
+	function OnConfirm(bConfirmed)
+	{
+		if (bConfirmed != true)
+		{
+			return;
+		}
+
+		// The progress viewer reloads the form on close. Consume the Studio command first.
+		var url = new URL(window.location.href);
+		var params = url.searchParams;
+		if (params.get('sysparm_command') == 'install_app')
+		{
+			params.delete('sysparm_command');
+			window.history.replaceState(window.history.state,'',url.href);
+		}
+
+		strStart = GetLogTime();
+		DoModalProgress(
+			strTitle,
+			'Running installation scripts',
+			'x_snc_devtools.DevToolsClientAPI',
+			{
+				command: 'install_app',
+				app_sys_id: strAppSysId
+			},
+			{
+				view_results:
+				{
+					title: 'See Results'
+				},
+				close:
+				{
+					title: 'Close'
+				}
+			},
+			{
+				callbackOnExecutionComplete: OnExecutionComplete,
+				callbackOnExecutionFailed: OnExecutionFailed
+			});
+	}
+
+	function OnExecutionComplete(dialog,tracker)
+	{
+		if (strEnd != '')
+		{
+			return;
+		}
+		strEnd = GetLogTime();
+		var buttonViewResults = GetElementById('sysparm_button_view_results');
+		if (buttonViewResults)
+		{
+			buttonViewResults.textContent = 'See Results';
+			buttonViewResults.style.display = 'inline-block';
+			buttonViewResults.disabled = false;
+			buttonViewResults.addEventListener('click',SeeResults,true);
+		}
+		var buttonClose = GetElementById('sysparm_button_close');
+		if (buttonClose)
+		{
+			buttonClose.disabled = false;
+			buttonClose.addEventListener('click',function(event)
+			{
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				dialog.destroy();
+			},true);
+		}
+	}
+
+	function OnExecutionFailed(dialog)
+	{
+		OnExecutionComplete(dialog);
+		DoModalMessage(strTitle,'Installation scripts could not start. Select See Results to check the system log.',function(){});
+	}
+
+	function SeeResults(event)
+	{
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		var strQuery = 'sys_created_on>='+strStart+'^sys_created_on<='+strEnd;
+		strQuery += '^messageLIKEInstallApp: ^ORmessageLIKE: Installation BEGIN';
+		RedirectToUrl('/syslog_list.do?sysparm_query='+encodeURIComponent(strQuery),true);
+	}
+}]]></script>
+        <script_name>RunInstallScripts</script_name>
+        <sys_class_name>sys_ui_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-18 10:01:00</sys_created_on>
+        <sys_id>c45db463c2d149649c74679ec61c90a1</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>x_snc_devtools.RunInstallScripts</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_ui_script_c45db463c2d149649c74679ec61c90a1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-18 10:15:00</sys_updated_on>
+        <ui_type>0</ui_type>
+        <use_scoped_format>false</use_scoped_format>
+        <x_snc_devtools_global>true</x_snc_devtools_global>
+    </sys_ui_script>
+</record_update>

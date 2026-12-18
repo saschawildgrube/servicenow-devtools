@@ -74,6 +74,19 @@
 	&#13;
 	TestCase_RenderHeader('&lt;h1&gt;DevTools');&#13;
 	&#13;
+	function RenderScriptIncludesHasExample()&#13;
+	{&#13;
+		var strHtml = docapi.RenderScriptIncludes();&#13;
+		var strExpected = 'Render the given text as preformatted text in html.&lt;/p&gt;&lt;b&gt;Example&lt;/b&gt;\n&lt;pre&gt;\nvar HtmlRenderPreformatted = x_snc_devtools.HtmlRenderPreformatted;&lt;br/&gt;HtmlRenderPreformatted(';&#13;
+		return strHtml.indexOf(strExpected) != -1;&#13;
+	}&#13;
+&#13;
+	test.TestCase(&#13;
+		'DocumentationAPI::RenderScriptIncludes() includes the matching macro after the description',&#13;
+		RenderScriptIncludesHasExample,&#13;
+		{},&#13;
+		true);&#13;
+&#13;
 	return test.GetResult();&#13;
 	&#13;
 })(outputs, steps, stepResult, assertEqual);</value>

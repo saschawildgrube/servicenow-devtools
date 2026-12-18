@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="DELETE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Validate there is at least one record in 'syslog' matching query:
+Created &gt;= 2020-03-27 15:13:00
+and Message starts with DevTools
+With a failure timeout of 10 Seconds</description>
+        <display_name>Record Query</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>2</order>
+        <step_config display_value="Record Query (Deprecated)">0270b8005f30220012b44adb7f46666a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>99ddddf1dbbf0c10ba15a35305961926</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record Query</sys_name>
+        <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_atf_step_99ddddf1dbbf0c10ba15a35305961926</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <table>syslog</table>
+        <test display_value="">c35059b1db7f0c10ba15a353059619e9</test>
+        <timeout>1970-01-01 00:00:10</timeout>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="DELETE" query="document_key=99ddddf1dbbf0c10ba15a35305961926"/>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>003e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>1</value>
+        <variable display_value="Enforce security">9459c28673103300f660eeadfff6a7dd</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>0c3e1d35dbbf0c10ba15a3530596195f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>records_match_query</value>
+        <variable display_value="Assert type">dd091e22675003007ba405225685ef69</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>400</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>843e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>sys_created_on&gt;=javascript:gs.beginningOfLastMinute()^messageSTARTSWITHDevTools^EQ</value>
+        <variable display_value="Conditions">cf167c405f30220012b44adb7f46660d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="DELETE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>300</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>c03e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>syslog</value>
+        <variable display_value="Table">6fe5f8405f30220012b44adb7f4666e4</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="DELETE" query="table=var__m_atf_input_variable_0270b8005f30220012b44adb7f46666a^id=99ddddf1dbbf0c10ba15a35305961926"/>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</application>
+        <file_path/>
+        <instance_id>0e482098fb4443541feef633beefdc84</instance_id>
+        <instance_name>wildaustralia</instance_name>
+        <name>sys_atf_step_99ddddf1dbbf0c10ba15a35305961926</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Validate there is at least one record in 'syslog' matching query:
+Created &gt;= 2020-03-27 15:13:00
+and Message starts with DevTools
+With a failure timeout of 10 Seconds</description>
+        <display_name>Record Query</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>2</order>
+        <step_config display_value="Record Query (Deprecated)">0270b8005f30220012b44adb7f46666a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>99ddddf1dbbf0c10ba15a35305961926</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record Query</sys_name>
+        <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_update_name>sys_atf_step_99ddddf1dbbf0c10ba15a35305961926</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <table>syslog</table>
+        <test display_value="">c35059b1db7f0c10ba15a353059619e9</test>
+        <timeout>1970-01-01 00:00:10</timeout>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=99ddddf1dbbf0c10ba15a35305961926"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>003e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>1</value>
+        <variable display_value="Enforce security">9459c28673103300f660eeadfff6a7dd</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>0c3e1d35dbbf0c10ba15a3530596195f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>records_match_query</value>
+        <variable display_value="Assert type">dd091e22675003007ba405225685ef69</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>400</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>843e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>sys_created_on&gt;=javascript:gs.beginningOfLastMinute()^messageSTARTSWITHDevTools^EQ</value>
+        <variable display_value="Conditions">cf167c405f30220012b44adb7f46660d</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>99ddddf1dbbf0c10ba15a35305961926</document_key>
+        <order>300</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2020-03-27 14:14:47</sys_created_on>
+        <sys_id>c03e1d35dbbf0c10ba15a35305961960</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2020-03-27 14:14:47</sys_updated_on>
+        <value>syslog</value>
+        <variable display_value="Table">6fe5f8405f30220012b44adb7f4666e4</variable>
+    </sys_variable_value>
+    <sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_0270b8005f30220012b44adb7f46666a^id=99ddddf1dbbf0c10ba15a35305961926"/>
+</record_update>]]></payload>
+        <payload_hash>-334976566</payload_hash>
+        <record_name>Record Query</record_name>
+        <reverted_from/>
+        <source>03611d2883505f101ceeb410feaad340</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-29 14:56:14</sys_created_on>
+        <sys_id>5b6295e083905f101ceeb410feaad318</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a188295db50000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-29 14:56:14</sys_updated_on>
+        <type>Test Step</type>
+        <update_guid>936295e0c5905f1083a158c9a36d1b18</update_guid>
+        <update_guid_history>936295e0c5905f1083a158c9a36d1b18:0,1a492d98710893104346ee08e76e1b9d:0,2f6305940f4c5310f4a1ecc7381de96a:0,d444dd9fca9b43106dc7287806dfdc40:0,eb267c5350934310fe343bdd1f3b7268:0,b96ae750eb9b471016ebe4f2be8fbc16:0,2bb34f9c905f0710368af7bb9990ec3a:0,469fec77108b4b10a15a9d194f92fc4c:0,51818f9ec4f64310890fb6244eddae52:0,5d08e8602d6a8310310554e4304ec56a:0,ba0329b5c6468310c261fb558f2f0809:0,ebe5977d8db1c310b87032126c01471f:0,b50bd1b63580871005c597fef67d1d80:-334976566</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-18 10:47:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_step">sys_atf_step</sys_db_object>
+        <sys_id>9dfe5603094c4b58869eadb780e2fd10</sys_id>
+        <sys_metadata>99ddddf1dbbf0c10ba15a35305961926</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Record Query</sys_name>
+        <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
+        <sys_scope_delete display_value="">00add56a207e4bf3800cdb72bd156af9</sys_scope_delete>
+        <sys_update_name>sys_atf_step_99ddddf1dbbf0c10ba15a35305961926</sys_update_name>
+        <sys_update_version display_value="sys_atf_step_99ddddf1dbbf0c10ba15a35305961926">5b6295e083905f101ceeb410feaad318</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-18 10:47:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -12,6 +12,7 @@ Methods:
 * InstanceScanSuiteOnApp()
 * InstanceScanSuiteOnRecord()
 * InstallApp()
+* AppSanity()
 * AppVersionBaseline()
 * SourceControlCommitToCurrentBranch()</description>
         <mobile_callable>false</mobile_callable>
@@ -37,6 +38,23 @@ DevToolsWorkerAPI.prototype = {
 		return InstallApp(vApp,bStopOnError);
 	},		
 
+	AppSanity: function(strAppSysId)
+	{
+		var progresstracker = new ProgressTrackerAPI();
+		progresstracker.Start();
+		progresstracker.SetPercentageProgress(1);
+		progresstracker.SetText('Sanitizing application...');
+		var bResult = AppSanity(strAppSysId,progresstracker);
+		if (bResult == false)
+		{
+			progresstracker.SetResult(null,false,'Application sanitization failed.');
+			return false;
+		}
+		progresstracker.SetPercentageProgress(100);
+		progresstracker.SetResult(null,true,'Application sanitization complete.');
+		return true;
+	},
+
 	AppVersionBaseline: function(vApp)
 	{
 		return AppVersionBaseline(vApp);
@@ -53,14 +71,14 @@ DevToolsWorkerAPI.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2022-11-27 13:29:45</sys_created_on>
         <sys_id>6689d2abdb535d106a03dad1f396197d</sys_id>
-        <sys_mod_count>10</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>DevToolsWorkerAPI</sys_name>
         <sys_package display_value="DevTools" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_script_include_6689d2abdb535d106a03dad1f396197d</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-17 15:20:24</sys_updated_on>
+        <sys_updated_on>2026-12-18 10:00:00</sys_updated_on>
         <x_snc_devtools_sys_ui_script/>
     </sys_script_include>
 </record_update>
