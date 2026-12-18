@@ -86,7 +86,7 @@ DocumentationAPI.prototype =
 		return '<p>'+strDescription+'</p>';
 	},
 	
-	RenderListItem: function(strItem, strURL, strText)
+	RenderListItem: function(strItem, strURL, strText, strExample)
 	{
 		strURL = GetStringValue(strURL);
 		strText = GetStringValue(strText);
@@ -104,7 +104,11 @@ DocumentationAPI.prototype =
 		{
 			strHtml += '<p>'+strText+'</p>';
 		}
-		strHtml += '</li>';		
+		if (GetStringValue(strExample) != '')
+		{
+			strHtml += '<b>Example</b>' + HtmlRenderPreformatted(strExample);
+		}
+		strHtml += '</li>';
 		return strHtml;
 	},
 	
@@ -414,15 +418,26 @@ DocumentationAPI.prototype =
 		}
 		else
 		{
+			var objExamples = {};
+			var grSEM = new GlideRecord('syntax_editor_macro');
+			grSEM.addQuery('sys_scope','=',this.m_strAppSysId);
+			grSEM.query();
+			while (grSEM.next())
+			{
+				objExamples['$'+grSEM.getValue('name')] = grSEM.getValue('text');
+			}
+
 			strHtml += '<ul>';
 			while (grSSI.next())
 			{
+				var strName = grSSI.getValue('name');
 				var strDescription = HtmlEncode(grSSI.getValue('description'));
 
 				strHtml += this.RenderListItem(
-					grSSI.getValue('name'),
+					strName,
 					GetRecordPath('sys_script_include',grSSI.sys_id),
-					strDescription);
+					strDescription,
+					objExamples['$'+strName]);
 			}
 			strHtml += '</ul>';
 		}
