@@ -94,6 +94,7 @@ With a failure timeout of 10 Seconds</description>
         <file_path/>
         <instance_id>0e482098fb4443541feef633beefdc84</instance_id>
         <instance_name>wildaustralia</instance_name>
+        <merge_base/>
         <name>sys_atf_step_99ddddf1dbbf0c10ba15a35305961926</name>
         <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
     <sys_atf_step action="INSERT_OR_UPDATE">
