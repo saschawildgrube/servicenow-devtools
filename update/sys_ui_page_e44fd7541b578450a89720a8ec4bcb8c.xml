@@ -834,7 +834,8 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 	<h3>1.150.0 - TODO</h3>
 	<ol>
 		<li>AppBuilderPlatform() no longer sets the default technical user when creating the "Nightly QA" Scheduled Job.</li>
-		<li>DocumentationAPI::RenderScriptIncludes() now shows example code from Syntax Editor Macros with the exact same name and application scope as the Script Include. Examples preserve the original line spacing, with extra space between Script Includes.</li>
+		<li>DocumentationAPI::RenderScriptIncludes() now shows example code from Syntax Editor Macros with the exact same name and application scope as the Script Include. Examples preserve the original line spacing.</li>
+		<li>DocumentationAPI::RenderListItem() now adds extra space below every list item.</li>
 		<li>PerformanceQuery() now uses RunScriptInGlobalScope() to execute the query - so all tables can now be used in performance tests.</li>
 		<li>DevTools form view on sys_user now also shows "Created On".</li>
 		<li>InstanceReset() now adds the "oauth_admin" role to the "System OAuth" menu.</li>

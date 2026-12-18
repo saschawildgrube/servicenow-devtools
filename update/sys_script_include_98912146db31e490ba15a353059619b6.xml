@@ -86,19 +86,11 @@ DocumentationAPI.prototype =
 		return '<p>'+strDescription+'</p>';
 	},
 	
-	RenderListItem: function(strItem, strURL, strText, strExample, bExtraSpacing)
+	RenderListItem: function(strItem, strURL, strText, strExample)
 	{
 		strURL = GetStringValue(strURL);
 		strText = GetStringValue(strText);
-		var strHtml = '';
-		if (bExtraSpacing == true)
-		{
-			strHtml += '<li style="padding-bottom: 0.75em;">';
-		}
-		else
-		{
-			strHtml += '<li>';
-		}
+		var strHtml = '<li style="padding-bottom: 0.75em;">';
 		if (strURL != '')
 		{
 			strHtml += HtmlRenderLink(strURL,strItem,true);
@@ -446,8 +438,7 @@ DocumentationAPI.prototype =
 					strName,
 					GetRecordPath('sys_script_include',grSSI.sys_id),
 					strDescription,
-					objExamples['$'+strName],
-					true);
+					objExamples['$'+strName]);
 			}
 			strHtml += '</ul>';
 		}
