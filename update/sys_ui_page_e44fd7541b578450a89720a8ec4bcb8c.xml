@@ -835,7 +835,7 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 	<ol>
 		<li>Field Formatting now supports standard forms and lists in Polaris, including related lists loaded after the form. Thanks to AI this long standing technical debt is removed. The formatting capability is now set active by default.</li>
 		<li>Administrators can use the "Sanitize App" related link on the application form to run AppSanity() in the background and monitor progress.</li>
-		<li>The system properties x_snc_devtools.ui.runinstallscripts_button and x_snc_devtools.ui.sanitizeapp_button control the visibility of "Run Install Scripts" and "Sanitize App" respectively. Both default to true.</li>
+		<li>The system properties x_snc_devtools.ui.runinstallscripts_link and x_snc_devtools.ui.sanitizeapp_link control the visibility of "Run Install Scripts" and "Sanitize App" respectively. Both default to true.</li>
 		<li>UI Action "Run Install Scripts" now runs InstallApp() in the background for the current application and its dependencies. Administrators can monitor progress and select "See Results" after success or failure to open the system log in a new tab, filtered to installation messages from the time the browser started the operation until it received the result.</li>
 		<li>AppBuilderPlatform() no longer sets the default technical user when creating the "Nightly QA" Scheduled Job.</li>
 		<li>DocumentationAPI::RenderScriptIncludes() now shows example code from Syntax Editor Macros with the exact same name and application scope as the Script Include. Examples preserve the original line spacing.</li>

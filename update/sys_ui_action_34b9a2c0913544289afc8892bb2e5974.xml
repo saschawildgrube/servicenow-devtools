@@ -7,7 +7,7 @@
 
 }]]></client_script_v2>
         <comments>Run AppSanity in the background for this application.</comments>
-        <condition>IsActive() ? (AppGetProperty('ui.sanitizeapp_button') == true) : false</condition>
+        <condition>IsActive() ? (AppGetProperty('ui.sanitizeapp_link') == true) : false</condition>
         <form_action>true</form_action>
         <form_button>false</form_button>
         <form_button_icon/>

@@ -21,8 +21,8 @@
 	AppSetProperty('ui.whatruns_button','true');
 	AppSetProperty('ui.dependencies_button','true');
 	AppSetProperty('ui.baseline_button','true');
-	AppSetProperty('ui.runinstallscripts_button','true');
-	AppSetProperty('ui.sanitizeapp_button','true');
+	AppSetProperty('ui.runinstallscripts_link','true');
+	AppSetProperty('ui.sanitizeapp_link','true');
 	AppSetProperty('ui.parenttable_button','true');
 	AppSetProperty('ui.deleteupdateset_button','true');
 	AppSetProperty('ui.gototest_button','true');
