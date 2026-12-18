@@ -29,6 +29,10 @@
 				app_sys_id: strAppSysId
 			},
 			{
+				view_results:
+				{
+					title: 'See Results'
+				},
 				close:
 				{
 					title: 'Close'
@@ -36,8 +40,7 @@
 			},
 			{
 				callbackOnExecutionComplete: OnExecutionComplete,
-				callbackOnExecutionFailed: OnExecutionFailed,
-				callbackOnStatusUpdate: OnStatusUpdate
+				callbackOnExecutionFailed: OnExecutionFailed
 			});
 	}
 
@@ -46,7 +49,10 @@
 		var buttonViewResults = GetElementById('sysparm_button_view_results');
 		if (buttonViewResults)
 		{
-			buttonViewResults.style.display = 'none';
+			buttonViewResults.textContent = 'See Results';
+			buttonViewResults.style.display = 'inline-block';
+			buttonViewResults.disabled = false;
+			buttonViewResults.addEventListener('click',SeeResults,true);
 		}
 		var buttonClose = GetElementById('sysparm_button_close');
 		if (buttonClose)
@@ -57,11 +63,16 @@
 
 	function OnExecutionFailed(dialog)
 	{
-		DoModalMessage(strTitle,'Installation scripts failed. Check the application log for details.',StateEnd);
+		OnExecutionComplete(dialog);
+		DoModalMessage(strTitle,'Installation scripts could not start. Select See Results to check the system log.',function(){});
 	}
 
-	function OnStatusUpdate(dialog)
+	function SeeResults(event)
 	{
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		var strQuery = 'messageLIKEInstallApp: ^ORmessageLIKE: Installation BEGIN';
+		RedirectToUrl('/syslog_list.do?sysparm_query='+encodeURIComponent(strQuery),false);
 	}
 
 	function StateEnd()
@@ -74,14 +85,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-18 10:01:00</sys_created_on>
         <sys_id>c45db463c2d149649c74679ec61c90a1</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>x_snc_devtools.RunInstallScripts</sys_name>
         <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_ui_script_c45db463c2d149649c74679ec61c90a1</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-18 10:01:00</sys_updated_on>
+        <sys_updated_on>2026-12-18 10:05:00</sys_updated_on>
         <ui_type>0</ui_type>
         <use_scoped_format>false</use_scoped_format>
         <x_snc_devtools_global>true</x_snc_devtools_global>
