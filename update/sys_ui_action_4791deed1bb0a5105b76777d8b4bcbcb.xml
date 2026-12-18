@@ -7,7 +7,7 @@
 
 }]]></client_script_v2>
         <comments>Executes the installation scripts of the app and all its dependencies.</comments>
-        <condition>IsActive() ? (current.scope != 'global' ? (AppGetProperty('ui.runinstallscripts_link') == true) : false) : false</condition>
+        <condition>IsActive() &amp;&amp; (current.scope != 'global') &amp;&amp; (AppGetProperty('ui.runinstallscripts_link') == true)</condition>
         <form_action>true</form_action>
         <form_button>false</form_button>
         <form_button_icon/>
