@@ -77,7 +77,7 @@
 	function RenderScriptIncludesHasExample()&#13;
 	{&#13;
 		var strHtml = docapi.RenderScriptIncludes();&#13;
-		var strExpected = 'Render the given text as preformatted text in html.&lt;/p&gt;&lt;b&gt;Example&lt;/b&gt;\n&lt;pre&gt;\nvar HtmlRenderPreformatted = x_snc_devtools.HtmlRenderPreformatted;';&#13;
+		var strExpected = 'Render the given text as preformatted text in html.&lt;/p&gt;&lt;b&gt;Example&lt;/b&gt;\n&lt;pre&gt;\nvar HtmlRenderPreformatted = x_snc_devtools.HtmlRenderPreformatted;&lt;br/&gt;HtmlRenderPreformatted(';&#13;
 		return strHtml.indexOf(strExpected) != -1;&#13;
 	}&#13;
 &#13;
