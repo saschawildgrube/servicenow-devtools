@@ -8,6 +8,17 @@
         <script><![CDATA[function RunInstallScripts(strAppSysId)
 {
 	var strTitle = 'Run Install Scripts';
+	var strStart = '';
+	var strEnd = '';
+
+	function GetLogTime()
+	{
+		var date = new Date(GetTimeNow());
+		var strIso = date.toISOString();
+		var strTime = strIso.substring(0,19);
+		return strTime.replace('T',' ');
+	}
+
 	DoModalConfirm(
 		strTitle,
 		'Run installation scripts for this application and all its dependencies?',
@@ -20,6 +31,7 @@
 			return;
 		}
 
+		strStart = GetLogTime();
 		DoModalProgress(
 			strTitle,
 			'Running installation scripts',
@@ -46,6 +58,11 @@
 
 	function OnExecutionComplete(dialog,tracker)
 	{
+		if (strEnd != '')
+		{
+			return;
+		}
+		strEnd = GetLogTime();
 		var buttonViewResults = GetElementById('sysparm_button_view_results');
 		if (buttonViewResults)
 		{
@@ -71,8 +88,9 @@
 	{
 		event.preventDefault();
 		event.stopImmediatePropagation();
-		var strQuery = 'messageLIKEInstallApp: ^ORmessageLIKE: Installation BEGIN';
-		RedirectToUrl('/syslog_list.do?sysparm_query='+encodeURIComponent(strQuery),false);
+		var strQuery = 'sys_created_on>='+strStart+'^sys_created_on<='+strEnd;
+		strQuery += '^messageLIKEInstallApp: ^ORmessageLIKE: Installation BEGIN';
+		RedirectToUrl('/syslog_list.do?sysparm_query='+encodeURIComponent(strQuery),true);
 	}
 
 	function StateEnd()
@@ -85,14 +103,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-18 10:01:00</sys_created_on>
         <sys_id>c45db463c2d149649c74679ec61c90a1</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>x_snc_devtools.RunInstallScripts</sys_name>
         <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_ui_script_c45db463c2d149649c74679ec61c90a1</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-18 10:05:00</sys_updated_on>
+        <sys_updated_on>2026-12-18 10:10:00</sys_updated_on>
         <ui_type>0</ui_type>
         <use_scoped_format>false</use_scoped_format>
         <x_snc_devtools_global>true</x_snc_devtools_global>
