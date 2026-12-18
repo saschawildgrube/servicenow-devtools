@@ -7,180 +7,170 @@
         <name>x_snc_devtools.FormatAllFieldsOnPage</name>
         <script><![CDATA[function FormatAllFieldsOnPage()
 {
+	var records = null;
+	var configs = null;
+	var observer = new MutationObserver(OnListChange);
+	var formatted = new WeakMap();
 
-	function FormatForm(formatconfigs)
+	function FormatForm()
 	{
-		if (typeof g_form === 'undefined')
+		if (typeof g_form == 'undefined' || g_form == null)
 		{
-			return false;
+			return;
 		}
-		var elementForm = g_form.getFormElement();
-		var elements = elementForm.querySelectorAll('.form-control');
-
-		for (var nElement = 0; nElement < elements.length; nElement++)
+		var form = g_form.getFormElement();
+		if (form == null)
 		{
-			var element = elements[nElement];
-			var strElementId = ''+element.id;
-			var aElementId = strElementId.split('.');
-			if (aElementId.length > 0)
+			return;
+		}
+		var aFields = form.querySelectorAll('input[id^="sys_readonly."], textarea[id^="sys_readonly."]');
+		for (var nField = 0; nField < aFields.length; nField++)
+		{
+			var field = aFields[nField];
+			var strColumn = field.id.substring(field.id.lastIndexOf('.')+1);
+			var config = GetValue(configs,g_form.getTableName(),g_form.getUniqueValue(),strColumn);
+			if (IsObject(config))
 			{
-				var strColumnId = aElementId[aElementId.length-1];
-				var columnconfig = GetValue(formatconfigs,g_form.getTableName(),g_form.getUniqueValue(),strColumnId);
-				if (columnconfig != null)
+				if (formatted.get(field) != field.value)
 				{
-					if (GetValue(aElementId,0) == 'sys_readonly')
-					{
-						element.value = FormatValue(element.value,columnconfig);
-						element.style.textAlign = 'right';
-					}
+					field.value = FormatValue(field.value,config);
+					formatted.set(field,field.value);
+					field.style.textAlign = 'right';
 				}
 			}
 		}
 	}
-	
-	function FormatLists(formatconfigs)
+
+	function FormatLists()
 	{
-		var aFrames = top.document.getElementsByTagName('iframe');
-		for (var nFrame = 0; nFrame < aFrames.length; nFrame++)
+		var aTables = document.querySelectorAll('table[data-list_id]');
+		for (var nTable = 0; nTable < aTables.length; nTable++)
 		{
-			var elementFrame = aFrames[nFrame];
-			if (elementFrame.getAttribute('id') == 'gsft_main')
+			var table = aTables[nTable];
+			var header = table.querySelector(':scope > thead > tr[id^="hdr_"]');
+			if (header == null)
 			{
-				var aTables = elementFrame.contentWindow.document.getElementsByTagName('table');
-				for (var nTable = 0; nTable < aTables.length; nTable++)
+				continue;
+			}
+			var aRows = table.querySelectorAll(':scope > tbody > tr[record_class][sys_id]');
+			for (var nRow = 0; nRow < aRows.length; nRow++)
+			{
+				var row = aRows[nRow];
+				var config = GetValue(configs,row.getAttribute('record_class'),row.getAttribute('sys_id'));
+				if (IsObject(config) == false)
 				{
-					var elementTable = aTables[nTable];
-					var strTable = GetStringValue(elementTable.getAttribute('data-list_id'));
-					if (strTable != '')
+					continue;
+				}
+				for (var nCell = 0; nCell < row.cells.length; nCell++)
+				{
+					var column = header.cells[nCell];
+					if (column == null)
 					{
-						var aTableHeader = elementTable.getElementsByTagName('thead');
-
-						if (aTableHeader.length > 0)
+						continue;
+					}
+					var columnconfig = GetValue(config,column.getAttribute('name'));
+					var cell = row.cells[nCell];
+					if (IsObject(columnconfig))
+					{
+						if (formatted.get(cell) != cell.textContent)
 						{
-							var aColumns = [];
-
-							var header = GetValue(aTableHeader,0);
-							var aRows = header.getElementsByTagName('tr');
-							for (var nRow = 0; nRow < aRows.length; nRow++)
-							{
-								var elementRow = aRows[nRow];
-								if (elementRow.id.indexOf('hdr_') == 0)
-								{
-									var aCells = elementRow.getElementsByTagName('th');
-									for (var nCell = 0; nCell < aCells.length; nCell++)
-									{
-										var elementCell = aCells[nCell];
-										aColumns.push(''+elementCell.getAttribute('name'));
-									}
-								}
-							}
-
-							if (aColumns.length > 0)
-							{
-								var aTableBodies = elementTable.getElementsByTagName('tbody');
-								if (aTableBodies.length > 0)
-								{
-									var body = GetValue(aTableBodies,0);
-									var aRows = body.getElementsByTagName('tr');
-									for (var nRow = 0; nRow < aRows.length; nRow++)
-									{
-										var elementRow = aRows[nRow];
-										var strRecordClass = GetStringValue(elementRow.getAttribute('record_class'));
-										var strSysId = GetStringValue(elementRow.getAttribute('sys_id'));
-										if (strRecordClass != '' && strSysId != '')
-										{
-											var aCells = elementRow.querySelectorAll(':scope > td');
-											for (var nCell = 0; nCell < aCells.length; nCell++)
-											{
-												var element = aCells[nCell];
-												var strColumn = aColumns[nCell];
-												if (strColumn != '')
-												{
-													var columnconfig = GetValue(formatconfigs,strRecordClass,strSysId,strColumn);
-													if (IsObject(columnconfig) == true)
-													{
-														element.textContent = FormatValue(element.textContent,columnconfig);
-													}
-												}
-											}
-										}
-									}
-								}
-							}
+							cell.textContent = FormatValue(cell.textContent,columnconfig);
+							formatted.set(cell,cell.textContent);
 						}
 					}
 				}
 			}
 		}
 	}
-	
-	function ObserveLists(formatconfigs)
+
+	function ApplyFormatting()
 	{
-		function callbackObserver(m)
+		// Ignore our own text changes. A related list can arrive after the initial load.
+		observer.disconnect();
+		FormatForm();
+		FormatLists();
+		observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+	}
+
+	function Refresh()
+	{
+		var current = IdentifyRecordsOnPage();
+		if (IsEqual(records,current,true))
 		{
-			IdentifyRecordsAndFormatAllFieldsOnPage();
-		}
-		
-		var aFrames = top.document.getElementsByTagName('iframe');
-		for (nFrame = 0; nFrame < aFrames.length; nFrame++)
-		{
-			var elementFrame = aFrames[nFrame];
-			if (GetStringValue(elementFrame.getAttribute('id'))=='gsft_main')
+			if (configs != null)
 			{
-				var aObserved = elementFrame.contentWindow.document.getElementsByTagName('div');
-				for (var nElement = 0; nElement < aObserved.length; nElement++)
+				ApplyFormatting();
+			}
+			return;
+		}
+		records = current;
+		configs = null;
+		GetFormatConfigMultiple(current,function(result)
+		{
+			// A newer list page may have been requested while waiting for the server.
+			if (records !== current)
+			{
+				return;
+			}
+			if (IsObject(result) == false)
+			{
+				observer.disconnect();
+				return;
+			}
+			configs = result;
+			ApplyFormatting();
+		});
+	}
+
+	function OnListChange(aChanges)
+	{
+		for (var nChange = 0; nChange < aChanges.length; nChange++)
+		{
+			var change = aChanges[nChange];
+			var target = change.target;
+			if (target.nodeType != 1)
+			{
+				target = target.parentElement;
+			}
+			if (target != null)
+			{
+				if (target.closest('table[data-list_id]') != null)
 				{
-					var elementObserved = aObserved[nElement]; 
-					var strId = ''+elementObserved.id;
-					var strClasses = ''+elementObserved.className;
-					if (strClasses.indexOf('list_div') != -1)
+					Refresh();
+					return;
+				}
+			}
+			for (var nNode = 0; nNode < change.addedNodes.length; nNode++)
+			{
+				var node = change.addedNodes[nNode];
+				if (node.nodeType == 1)
+				{
+					if (node.matches('table[data-list_id]') || node.querySelector('table[data-list_id]') != null)
 					{
-						ObserveDOM(elementObserved,callbackObserver);
+						Refresh();
+						return;
 					}
 				}
 			}
-		}	
-	}
-	
-	var records = {};
-	var formatconfigs = null;
-	
-	function IdentifyRecordsAndFormatAllFieldsOnPage()
-	{
-		var recordsNew = IdentifyRecordsOnPage();
-		recordsNew = Merge(recordsNew,records);
-		if (IsEqual(records,recordsNew,true) == false || formatconfigs == null)
-		{
-			records = recordsNew;
-			GetFormatConfigMultiple(records,callbackGetFormatConfigMultiple);
-			function callbackGetFormatConfigMultiple(formatconfigsNew)
-			{
-				formatconfigs = formatconfigsNew;
-				FormatForm(formatconfigs);
-				FormatLists(formatconfigs);
-				ObserveLists(formatconfigs);
-			}
-		}
-		else
-		{
-			FormatLists(formatconfigs);
 		}
 	}
-	IdentifyRecordsAndFormatAllFieldsOnPage();
+
+	observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+	Refresh();
 }]]></script>
         <script_name>FormatAllFieldsOnPage</script_name>
         <sys_class_name>sys_ui_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2021-12-25 12:36:06</sys_created_on>
         <sys_id>51adea47db284d90b652edb3059619cc</sys_id>
-        <sys_mod_count>37</sys_mod_count>
+        <sys_mod_count>38</sys_mod_count>
         <sys_name>x_snc_devtools.FormatAllFieldsOnPage</sys_name>
         <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_ui_script_51adea47db284d90b652edb3059619cc</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2022-05-31 13:29:38</sys_updated_on>
+        <sys_updated_on>2026-12-18 10:12:29</sys_updated_on>
         <ui_type>0</ui_type>
         <use_scoped_format>false</use_scoped_format>
         <x_snc_devtools_global>false</x_snc_devtools_global>

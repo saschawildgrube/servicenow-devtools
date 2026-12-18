@@ -413,7 +413,7 @@ function AppInstall()
 	<p>If the system property "x_snc_devtools.code.auto_generate_documentation" is set to "true" a business rules will add some auto-generated documentation to the description of Script Includes that contain a class if the code has changed.</p>
 	
 	<h3>Field Formatting</h3>
-	<p>DevTools can help to format (float) numbers in forms, related lists and list views in the classic UI - Polaris, however, is not supported yet! Follow these steps to activate the feature:</p>
+	<p>DevTools can format numbers in read-only fields on standard forms, related lists and list views in both Polaris and UI16. Follow these steps to activate the feature:</p>
 	<ol>
 		<li>Set the DevTools system property&#160;<a href="/nav_to.do?uri=sys_properties.do?sys_id=b9fbd89cdb0d8954bcced03cd39619cb" target="_blank">ui.formatting</a>&#160;to "true".</li> 
 		<li>Implement the&#160;<a href="/nav_to.do?uri=sys_extension_point.do?sys_id=e3a183be1bae7010edf3642aab4bcbdc" target="_blank">DevTools extension point</a>.</li>
@@ -833,6 +833,7 @@ x_snc_devtools.AppBuilderMoveToScope(grRecord, strTargetScope, bMoveFromAllScope
 
 	<h3>1.150.0 - TODO</h3>
 	<ol>
+		<li>Field Formatting now supports standard forms and lists in Polaris, including related lists loaded after the form.</li>
 		<li>Administrators can use the "Sanitize App" related link on the application form to run AppSanity() in the background and monitor progress.</li>
 		<li>Run Install Scripts now runs InstallApp() in the background for the current application and its dependencies. Administrators can monitor progress and select "See Results" after success or failure to open the system log in a new tab, filtered to installation messages from the time the browser started the operation until it received the result.</li>
 		<li>AppBuilderPlatform() no longer sets the default technical user when creating the "Nightly QA" Scheduled Job.</li>
@@ -3664,14 +3665,14 @@ gs.invalidateCache();
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2020-02-27 11:17:42</sys_created_on>
         <sys_id>e44fd7541b578450a89720a8ec4bcb8c</sys_id>
-        <sys_mod_count>2812</sys_mod_count>
+        <sys_mod_count>2813</sys_mod_count>
         <sys_name>manual</sys_name>
         <sys_package display_value="DevTools WORK IN PROGRESS" source="x_snc_devtools">d689f6901bd38450a89720a8ec4bcbfd</sys_package>
         <sys_policy/>
         <sys_scope display_value="DevTools WORK IN PROGRESS">d689f6901bd38450a89720a8ec4bcbfd</sys_scope>
         <sys_update_name>sys_ui_page_e44fd7541b578450a89720a8ec4bcb8c</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-18 10:10:00</sys_updated_on>
+        <sys_updated_on>2026-12-18 10:12:29</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>e44fd7541b578450a89720a8ec4bcb8c</id>
